@@ -10,12 +10,17 @@ const localStore=()=>{
   addEventListener('storage',e=>{if(e.key===KEY)emit()});
   return{collection:()=>({
     onSnapshot:f=>{cb=f;emit()},
-    doc:id=>({set:async d=>write(id,d),update:async d=>{const old=readAll()[id];if(!old)throw{code:'invalid_argument'};write(id,{...old,...d})}})})};
+    doc:id=>({set:async d=>write(id,d),update:async d=>{const old=readAll()[id];if(!old)throw{code:'invalid_argument'};write(id,{...old,...d})},delete:async()=>{const all=readAll();delete all[id];localStorage.setItem(KEY,JSON.stringify(all));emit()}})})};
 };
 // Restoring never discards a note: if both exist and differ, both are kept.
-const mergeBackup=(text,ids)=>{
+const mergeBackup=(text,ids,cats)=>{
   const b=JSON.parse(text);if(!b||b.app!==KEY||typeof b.study!=='object'||!b.study)throw new Error('not a backup');
-  const out={};
-  for(const id of ids){const n=b.study[id];if(!n||typeof n!=='object')continue;const c=readAll()[id]?.note||'',a=typeof n.note==='string'?n.note.slice(0,20000):'';
-    out[id]={note:!a||c.includes(a)?c:!c||a.includes(c)?a:c+'\n\n'+a}}
+  const out={},now=readAll(),str=(x,n)=>typeof x==='string'?x.slice(0,n):'';
+  for(const [id,n] of Object.entries(b.study)){
+    const own=/^own-[a-z0-9]+$/.test(id);if(!n||typeof n!=='object'||!(own||ids.includes(id)))continue;
+    const o=now[id]||{},c=o.note||'',a=str(n.note,20000),details=[...(o.details||[])];
+    for(const d of Array.isArray(n.details)?n.details:[]){const h=str(d?.h,120),t=str(d?.t,5000);if(!h||!t||details.some(x=>x.h===h&&x.t===t))continue;
+      const k=str(d.id,40);details.push({id:/^[a-z0-9]+$/.test(k)&&!details.some(x=>x.id===k)?k:Date.now().toString(36)+Math.random().toString(36).slice(2,8),h,t})}
+    out[id]={...o,note:!a||c.includes(a)?c:!c||a.includes(c)?a:c+'\n\n'+a,details};
+    if(own&&!o.own)Object.assign(out[id],{own:true,n:str(n.n,120)||'Untitled',c:cats.includes(n.c)?n.c:cats[0],t:str(n.t,60),s:str(n.s,1000)})}
   return out};
