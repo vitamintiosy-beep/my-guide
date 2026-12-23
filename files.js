@@ -1,4 +1,4 @@
-// Files dropped on the site. They are stored and read in this browser only (IndexedDB). Nothing is uploaded.
+// Files dropped on the site. They are stored and read in this browser (IndexedDB). They leave the device only if the owner turns on sync (sync.js).
 const FileBox=(()=>{
   const open=()=>new Promise((ok,no)=>{const r=indexedDB.open('axa-guide-files',1);
     r.onupgradeneeded=()=>r.result.createObjectStore('files',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});

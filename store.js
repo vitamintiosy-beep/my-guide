@@ -1,16 +1,20 @@
-// Saves notes in this browser only (localStorage). Nothing is sent anywhere.
+// Saves notes in this browser (localStorage). They leave the device only if the owner turns on sync (sync.js).
 const KEY='axa-guide-notes-v1';
 const readAll=()=>JSON.parse(localStorage.getItem(KEY)||'{}');
+let storeEmit=null,onLocalWrite=null;
+// Used by sync: replaces everything and refreshes the page.
+const writeAll=all=>{localStorage.setItem(KEY,JSON.stringify(all));storeEmit?.()};
 const localStore=()=>{
   try{localStorage.setItem(KEY+'-test','1');localStorage.removeItem(KEY+'-test');readAll()}catch{return null}
   let cb=null;
   const emit=()=>cb&&cb({metadata:{fromCache:false},docs:Object.entries(readAll()).map(([id,d])=>({id,data:()=>d}))});
+  storeEmit=emit;
   const write=(id,d)=>{const all=readAll();all[id]=d;
-    try{localStorage.setItem(KEY,JSON.stringify(all))}catch{throw{code:'quota_exceeded'}}emit()};
+    try{localStorage.setItem(KEY,JSON.stringify(all))}catch{throw{code:'quota_exceeded'}}emit();onLocalWrite?.()};
   addEventListener('storage',e=>{if(e.key===KEY)emit()});
   return{collection:()=>({
     onSnapshot:f=>{cb=f;emit()},
-    doc:id=>({set:async d=>write(id,d),update:async d=>{const old=readAll()[id];if(!old)throw{code:'invalid_argument'};write(id,{...old,...d})},delete:async()=>{const all=readAll();delete all[id];localStorage.setItem(KEY,JSON.stringify(all));emit()}})})};
+    doc:id=>({set:async d=>write(id,d),update:async d=>{const old=readAll()[id];if(!old)throw{code:'invalid_argument'};write(id,{...old,...d})},delete:async()=>{const all=readAll();delete all[id];localStorage.setItem(KEY,JSON.stringify(all));emit();onLocalWrite?.()}})})};
 };
 // Restoring never discards a note: if both exist and differ, both are kept.
 const mergeBackup=(text,ids,cats)=>{
