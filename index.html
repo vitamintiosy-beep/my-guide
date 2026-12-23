@@ -50,7 +50,7 @@ button:disabled,textarea:disabled{opacity:.55;cursor:default}
 .bh{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;margin-bottom:20px}.bh p{margin:0}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--link);border-radius:10px;font-weight:600;text-decoration:none}.bh .btn,button.p{background:#1268b3;color:#fff;border-color:#1268b3}
 .drop{border:2px dashed var(--mute);border-radius:16px;padding:18px;margin-bottom:14px;background:var(--panel)}.drop p:last-child{margin:10px 0 0}.over{outline:3px solid #1268b3;outline-offset:3px}
-.pic{max-width:100%;max-height:420px;border-radius:10px;display:block;margin:8px 0}.txt{max-height:420px;overflow:auto}.sg{background:light-dark(#e9f5ff,#1d3d5c);border-radius:12px;padding:14px;margin:8px 0 12px}.sg h3{overflow-wrap:anywhere}#up .sg{margin:0 0 18px;padding:18px}.s1{border-top:1px solid var(--line);padding:10px 0}.s1 p{margin:4px 0 8px}
+.pic{max-width:100%;max-height:420px;border-radius:10px;display:block;margin:8px 0}.txt{max-height:420px;overflow:auto}.sg{background:light-dark(#e9f5ff,#1d3d5c);border-radius:12px;padding:14px;margin:8px 0 12px}.sg h3{overflow-wrap:anywhere}#pf .drop{background:var(--bg)}#pf .drop .file{display:inline-flex;margin:0}#pf #ph:empty{display:none}#pf #ph{font-weight:600}#up .sg{margin:0 0 18px;padding:18px}.s1{border-top:1px solid var(--line);padding:10px 0}.s1 p{margin:4px 0 8px}
 .cq{margin:12px 0}.cq button{margin-left:6px}.cq .note{margin:4px 0}
 .ask{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 18px}.ask form{border:0;padding:0;margin:12px 0 0;max-width:none;background:none}.aqr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}.aqr button{min-height:48px}
 .log{max-height:min(60vh,560px);overflow:auto;overscroll-behavior:contain}.me{background:#1268b3;color:#fff;border-radius:16px 16px 4px 16px;padding:10px 14px;margin:14px 0 8px auto;width:fit-content;max-width:85%;overflow-wrap:anywhere}.bot{background:var(--bg);border-radius:16px 16px 16px 4px;padding:12px 16px;margin:0 0 10px;max-width:94%;overflow-wrap:anywhere}
@@ -171,17 +171,37 @@ const readInto=async f=>{const x=extOf(f.name),file=new File([f.blob],f.name,{ty
  f.sg=suggest(f.text);f.kp=keyPoints(f.text);f.low=f.text.toLowerCase()+' '+f.name.toLowerCase()};
 // Files added before the page could read pictures are read again once, by themselves.
 const catchUp=async()=>{for(const f of [...FL]){if(f.v===2||(f.tries||0)>1||working)continue;f.tries=(f.tries||0)+1;await saveFile(f);working=`Reading ${f.name}… This can take up to a minute.`;drawFiles();const old=f.sg.map(g=>g.h+g.t).join();await readInto(f);if(f.sg.map(g=>g.h+g.t).join()!==old)f.skip=[];working='';if(FL.includes(f))await saveFile(f);redraw()}};
+const cantAdd=(file,there)=>{const x=extOf(file.name);return!Object.hasOwn(KINDS,x)?`${file.name}: this file type is not supported`:file.size>MAX_FILE?`${file.name}: larger than 25 MB`:there.some(f=>f.name===file.name&&f.blob.size===file.size)?`${file.name}: already here`:''};
+const makeFile=async(file,p)=>{const f={id:uid(),p,name:file.name.slice(0,200),at:Date.now(),blob:new Blob([await file.arrayBuffer()],{type:KINDS[extOf(file.name)]}),text:'',note:'',sg:[],kp:[],skip:[]};await readInto(f);return f};
+const keepFile=async f=>{const{low,...x}=f;await FileBox.put(x);FL.push(f)};
+// Files dropped on the product form wait in PF until the product is saved.
+const PF={};
+const drawQueue=()=>{const x=$('#pf'),b=$('#pq');if(!b)return;const a=PF[x.dataset.id||'new']||[];
+ b.innerHTML=(working?`<p role="status">${esc(working)}</p>`:'')+a.map(f=>`<div class="det"><h4>${esc(f.name)}</h4><p><small>${size(f.blob.size)}. ${esc(f.note||'Read and ready to save.')}</small></p><button type="button" data-pq="${f.id}" aria-label="Remove ${esc(f.name)}">Remove</button></div>`).join('');
+ const s=x.querySelector('button.p');s.disabled=!ready||!!working;s.textContent=working?'Reading file…':'Save product'};
+const guessCat=t=>{const n=r=>(t.match(r)||[]).length,a=[['health',n(/\b(hospital\w*|critical illness|medical|confinement|outpatient|health)\b/gi)],['personal',n(/\b(car|vehicle|travel\w*|trip|baggage|home|personal accident|ctpl)\b/gi)],['biz',n(/\b(business|sme|msme|employees?|cargo|marine|contractor\w*|bonds?|commercial)\b/gi)],['life',n(/\b(life|death benefit|vul|investment|endowment|fund|maturity|retirement|beneficiar\w*)\b/gi)]].sort((x,y)=>y[1]-x[1]);return a[0][1]>1&&a[0][1]>a[1][1]?a[0][0]:''};
+// Fills only the boxes that are still empty.
+const fillForm=f=>{const x=$('#pf');if(!x||x.dataset.id)return false;let did=false;const put=(id,v)=>{if(v&&!$(id).value.trim()){$(id).value=v;did=true}};
+ const nm=f.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').replace(/\s+/g,' ').trim(),dull=/^(img|image|scan\w*|document|doc|file|untitled|photo|screenshot|screen shot|pdf)?[\s\d().]*$/i.test(nm)||/^(screenshot|img|scan)\b/i.test(nm);
+ put('#pn',(dull?f.text.split('\n').map(l=>l.trim()).find(l=>l.length>3&&l.length<=60&&!l.includes('[?]')&&/\p{L}{3}/u.test(l))||'':nm).slice(0,120));
+ put('#ps',(f.kp[0]||`See ${f.name}.`).slice(0,1000));
+ if(!F.new?.touched){const c=guessCat(nm+' '+f.text);if(c&&$('#pc').value!==c){$('#pc').value=c;did=true}}
+ F.new={...F.new,n:$('#pn').value,c:$('#pc').value,t:$('#pt').value,s:$('#ps').value};return did};
+const queueFiles=async list=>{const x=$('#pf');if(!x)return;if(!filesOk){say('Files can’t be saved in this browser. Turn off private browsing, then reopen this page.');return}
+ if(working){say('Still reading the last file. Try again in a moment.');return}
+ const id=x.dataset.id,k=id||'new',bad=[];let n=0,did=false;
+ for(const file of list){const no=cantAdd(file,[...(PF[k]||[]),...(id?filesOf(id):[])]);if(no){bad.push(no);continue}
+  working=`Reading ${file.name}… Pictures and scans can take up to a minute.`;drawQueue();
+  try{const f=await makeFile(file,id);(PF[k]=PF[k]||[]).push(f);n++;if($('#pf')?.dataset.id===id&&fillForm(f))did=true}catch{bad.push(`${file.name}: could not be opened`)}working=''}
+ drawQueue();const h=$('#ph');if(h&&did)h.textContent='Empty boxes were filled in from the file. Please check them, then save.';
+ say([n?`${n} ${n===1?'file':'files'} ready. Tap Save product to keep ${n===1?'it':'them'}.`:'',...bad].filter(Boolean).join(' '))};
 const addFiles=async(id,list)=>{
  if(!filesOk){say('Files can’t be saved in this browser. Turn off private browsing, then reopen this page.');return}
  if(working){say('Still reading the last file. Try again in a moment.');return}
  const bad=[];let n=0,found=0;navigator.storage?.persist?.().catch(()=>{});
- for(const file of list){const x=extOf(file.name);
-  if(!Object.hasOwn(KINDS,x)){bad.push(`${file.name}: this file type is not supported`);continue}
-  if(file.size>MAX_FILE){bad.push(`${file.name}: larger than 25 MB`);continue}
-  if(FL.some(f=>f.p===id&&f.name===file.name&&f.blob.size===file.size)){bad.push(`${file.name}: already here`);continue}
+ for(const file of list){const no=cantAdd(file,filesOf(id));if(no){bad.push(no);continue}
   working=`Reading ${file.name}… Pictures and scans can take up to a minute.`;drawFiles();
-  const f={id:uid(),p:id,name:file.name.slice(0,200),at:Date.now(),blob:new Blob([await file.arrayBuffer()],{type:KINDS[x]}),text:'',note:'',sg:[],kp:[],skip:[]};await readInto(f);
-  try{const{low,...x}=f;await FileBox.put(x);FL.push(f);n++;if(live(f))found++}catch{bad.push(`${file.name}: not saved, this device may be out of space`)}}
+  try{const f=await makeFile(file,id);await keepFile(f);n++;if(live(f))found++}catch{bad.push(`${file.name}: not saved, this device may be out of space`)}}
  working='';mine();sync.soon(800);
  say([n?`${n} ${n===1?'file':'files'} saved on this device.${found?' The page is updated. Please check it.':''}`:'',...bad].filter(Boolean).join(' '))};
 const saveFile=async f=>{const{low,...x}=f;try{await FileBox.put(x);sync.soon()}catch{say('That change could not be saved.')}};
@@ -192,15 +212,17 @@ const list=()=>{const b=$('#dl');if(!b)return;const h=val(cur).details.map(d=>`<
 const own=p=>`<a class="back" href="#products">All products</a><br><small>${CATS[p.c]} · ${p.t}</small><h2>${p.n}</h2><p class="sum note">${p.s}</p>${askBox(p.id)}<div id="up"></div><div class="row"><a class="btn" href="#edit-${p.id}">Edit product</a><button data-rm="${p.id}">Delete product</button></div>
 ${extra}<section><h3><label for="note">My notes</label></h3><textarea id="note" maxlength="20000" placeholder="Write anything you want to remember. Leave out client names and policy numbers."></textarea></section><p style="margin-top:16px"><small>You added this product. It did not come from AXA’s website.</small></p>${pager(p)}`;
 const editor=id=>{const k=id||'new',v=F[k]||(id?val(id):{});cur='';
- M.innerHTML=`<a class="back" href="#${id||'products'}">Cancel</a><h2>${id?'Edit product':'Add a product'}</h2><form id="pf" data-id="${id||''}"><label for="pn">Product name</label><input id="pn" maxlength="120" required><label for="pc">Column</label><select id="pc">${Object.entries(CATS).map(([c,t])=>`<option value="${c}">${t}</option>`).join('')}</select><label for="pt">Type (optional)</label><input id="pt" maxlength="60" placeholder="Example: Critical illness"><label for="ps">Short description</label><textarea id="ps" maxlength="1000" required></textarea><p><small>After saving, you can add as many details as you like on its page.</small></p><div class="row"><button class="p"${ready?'':' disabled'}>Save product</button></div></form>`;
- $('#pn').value=v.n||'';$('#pc').value=CATS[v.c]?v.c:'life';$('#pt').value=v.t||'';$('#ps').value=v.s||''};
-M.addEventListener('input',e=>{if(e.target.closest('#df'))F[cur]={...F[cur],h:$('#dh').value,t:$('#dt').value};const p=e.target.closest('#pf');if(p)F[p.dataset.id||'new']={n:$('#pn').value,c:$('#pc').value,t:$('#pt').value,s:$('#ps').value}});
-M.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='af'){askNow($('#aq').value);return}if(!ready||e.target.id==='sf')return;
+ M.innerHTML=`<a class="back" href="#${id||'products'}">Cancel</a><h2>${id?'Edit product':'Add a product'}</h2><form id="pf" data-id="${id||''}"><div class="drop"><p><b>Drag files here</b>, or choose them. ${id?'They are added when you save.':'The empty boxes are filled in from the file for you to check.'}</p><label class="file">Choose files<input type="file" id="pi" multiple accept=".pdf,.docx,.pptx,.xlsx,.txt,.md,.csv,.jpg,.jpeg,.png,.webp,.heic"></label><p><small>PDF, Word, PowerPoint, text files and pictures, up to 25 MB each. Leave out client documents.</small></p></div><div id="pq"></div><p id="ph" role="status"></p><label for="pn">Product name</label><input id="pn" maxlength="120" required><label for="pc">Column</label><select id="pc">${Object.entries(CATS).map(([c,t])=>`<option value="${c}">${t}</option>`).join('')}</select><label for="pt">Type (optional)</label><input id="pt" maxlength="60" placeholder="Example: Critical illness"><label for="ps">Short description</label><textarea id="ps" maxlength="1000" required></textarea><p><small>After saving, you can add as many details as you like on its page.</small></p><div class="row"><button class="p"${ready?'':' disabled'}>Save product</button></div></form>`;
+ $('#pn').value=v.n||'';$('#pc').value=CATS[v.c]?v.c:'life';$('#pt').value=v.t||'';$('#ps').value=v.s||'';drawQueue()};
+M.addEventListener('input',e=>{if(e.target.closest('#df'))F[cur]={...F[cur],h:$('#dh').value,t:$('#dt').value};const p=e.target.closest('#pf');if(p&&e.target.type!=='file')F[p.dataset.id||'new']={touched:e.target.id==='pc'||F[p.dataset.id||'new']?.touched,n:$('#pn').value,c:$('#pc').value,t:$('#pt').value,s:$('#ps').value}});
+M.addEventListener('submit',async e=>{e.preventDefault();if(e.target.id==='af'){askNow($('#aq').value);return}if(!ready||e.target.id==='sf')return;
  if(e.target.id==='df'){const h=$('#dh').value.trim(),t=$('#dt').value.trim();if(!h||!t){say('Fill in both the title and the details.');return}
   const a=val(cur).details,ed=F[cur]?.id,x={id:ed||uid(),h,t,...(F[cur]?.src?{src:F[cur].src}:{})},details=a.some(d=>d.id===ed)?a.map(d=>d.id===ed?x:d):[...a,x];if(!fits(cur,{details}))return;
   delete F[cur];edit(cur,{details});form();mine();M.querySelector('[data-new]').focus()}
- if(e.target.id==='pf'){const old=e.target.dataset.id,n=$('#pn').value.trim(),s=$('#ps').value.trim();if(!n||!s){say('Fill in the product name and the short description.');return}
-  const id=old||'own-'+uid(),patch={own:true,n,c:$('#pc').value,t:$('#pt').value.trim(),s};if(!fits(id,patch))return;delete F[old||'new'];edit(id,patch);location.hash=id}});
+ if(e.target.id==='pf'){if(working){say('Still reading the file. Save when it is done.');return}const old=e.target.dataset.id,n=$('#pn').value.trim(),s=$('#ps').value.trim();if(!n||!s){say('Fill in the product name and the short description.');return}
+  const id=old||'own-'+uid(),patch={own:true,n,c:$('#pc').value,t:$('#pt').value.trim(),s};if(!fits(id,patch))return;delete F[old||'new'];edit(id,patch);
+  const a=PF[old||'new']||[],bad=[];delete PF[old||'new'];if(a.length)navigator.storage?.persist?.().catch(()=>{});for(const f of a){f.p=id;try{await keepFile(f)}catch{bad.push(f.name)}}
+  if(a.length)sync.soon();location.hash=id;if(bad.length)setTimeout(()=>say(`Not saved, this device may be out of space: ${bad.join(', ')}`),1500)}});
 // Deleting asks for a second tap.
 const sure=b=>{if(b.dataset.ok)return true;const t=b.textContent;b.dataset.ok=1;b.textContent=b.dataset.sync?'Tap again to disconnect':'Tap again to delete';setTimeout(()=>{delete b.dataset.ok;b.textContent=t},4000);return false};
 const removeOwn=async id=>{clearTimeout(tm[id]);while(busy[id])await new Promise(r=>setTimeout(r,50));clearTimeout(tm[id]);busy[id]=1;
@@ -226,7 +248,7 @@ const compare=()=>M.innerHTML=`<h2>Compare plans</h2>
 <section><h3>Investment-linked plans (values not guaranteed)</h3>${tbl(['Plan','Payment','Life cover','Main goal'],[['AllShield','7, 10 or to age 90','Up to 65x annual premium','Protection'],['MyLifeChoice','7 years or more','7x to 30x basic premium','One chosen goal'],['Vision Achiever','7 or to age 90','Up to 15x annual premium','Growth'],['Asset Master','One time, ₱250,000 up','At least 125% of premium','Wealth transfer'],['Goal Getter','₱10,000 start, ₱50,000 in a year','125% of premiums or fund value','First investment']])}</section>
 <section><h3>Plans with guaranteed payouts</h3>${tbl(['Plan','You pay','Guaranteed yearly cash','Life cover'],[['Asset Protect','Once, from ₱1M','4.75% or 5% of premium, 7 years','125% of premium'],['AXA Secure Future','7 years','8% of sum insured, years 8 to 20','250% of sum insured'],['AXA Secure Lifetime','2 years in the sample','9% of sum insured, from end of year 3 to age 100','250% of sum insured'],['Legacy Steward','Once, from ₱3M','1% of premium, from end of year 1 to age 100','125% to 250% of premium']])}<p style="margin-top:12px">Do not compare these percentages directly. Some are based on the premium and others on the sum insured.</p></section>
 <section><h3>Smart Traveller, international</h3>${tbl(['Benefit','Elite','Classic','Essential'],[['Medical','₱3.5M','₱2.5M','₱500K'],['Accidental death, adult','₱5M','₱2.5M','₱1M'],['Trip cancellation','₱200K','₱100K','₱50K'],['Baggage loss','₱50K','₱30K','₱20K'],['Personal liability','₱2M','₱1M','₱500K'],['Schengen accredited','Yes','Yes','Not marked']])}</section>`;
-M.addEventListener('change',async e=>{if(e.target.id==='fi'){const a=[...e.target.files];e.target.value='';if(a.length)addFiles(cur,a);return}if(e.target.id!=='rs')return;const f=e.target.files[0];if(!f)return;try{const m=mergeBackup(await f.text(),P.map(p=>p.id),Object.keys(CATS));for(const id in m)await col.doc(id).set(m[id]);notes();say(`Backup restored. Notes checked: ${Object.keys(m).length}.`)}catch{say('That file could not be restored. Choose a notes backup file.')}});
+M.addEventListener('change',async e=>{if(e.target.id==='fi'){const a=[...e.target.files];e.target.value='';if(a.length)addFiles(cur,a);return}if(e.target.id==='pi'){const a=[...e.target.files];e.target.value='';if(a.length)queueFiles(a);return}if(e.target.id!=='rs')return;const f=e.target.files[0];if(!f)return;try{const m=mergeBackup(await f.text(),P.map(p=>p.id),Object.keys(CATS));for(const id in m)await col.doc(id).set(m[id]);notes();say(`Backup restored. Notes checked: ${Object.keys(m).length}.`)}catch{say('That file could not be restored. Choose a notes backup file.')}});
 M.addEventListener('input',e=>{if(e.target.id==='note')edit(cur,{note:e.target.value},900)});
 M.addEventListener('click',e=>{const t=e.target.dataset||{};if(t.bk){Promise.all(Object.keys(D).map(flush)).then(()=>{const a=document.createElement('a'),d=new Date();a.href=URL.createObjectURL(new Blob([JSON.stringify({app:KEY,study:readAll()},null,1)],{type:'application/json'}));a.download=`axa-guide-notes-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)});return}
  if(t.new){F[cur]={h:'',t:''};form();$('#dh').focus();return}if(t.cancel){delete F[cur];form();M.querySelector('[data-new]').focus();return}
@@ -238,6 +260,7 @@ M.addEventListener('click',e=>{const t=e.target.dataset||{};if(t.bk){Promise.all
  if(t.sync==='now'){sync.run();return}if(t.sync==='off'){if(sure(e.target)){sync.off();say('This device is disconnected. Your notes and files stay on it.');syncV()}return}
  if(t.hd){const f=FL.find(x=>x.id===t.hd);if(f&&sure(e.target)){f.hide=true;saveFile(f);mine();say('Update removed. The file is still under My files.')}return}
  if(t.kp){const f=FL.find(x=>x.id===t.kp);if(!ready||!f)return;const details=[...val(cur).details,{id:uid(),h:f.name.replace(/\.[^.]+$/,'').slice(0,120)||'Update',t:f.kp.join('\n').slice(0,5000),src:f.name}];if(fits(cur,{details})){edit(cur,{details});f.kp=[];f.kept=true;saveFile(f);mine();say('Moved to My details.')}return}
+ if(t.pq){const k=$('#pf').dataset.id||'new';PF[k]=(PF[k]||[]).filter(f=>f.id!==t.pq);drawQueue();$('#pi').focus();return}
  if(t.fd){if(sure(e.target))FileBox.del(t.fd).then(()=>{sync.forget(t.fd);sync.soon();FL=FL.filter(f=>f.id!==t.fd);if(urls.has(t.fd)){URL.revokeObjectURL(urls.get(t.fd));urls.delete(t.fd)}mine();say('File deleted. Details you added from it are kept.')},()=>say('Not deleted. Try again.'));return}
  if(t.cf){if(!ready)return;const q=P.find(p=>p.id===cur).q[t.cf],d=val(cur).done;edit(cur,{done:d.includes(q)?d.filter(x=>x!==q):[...d,q]});drawConfirm();$(`[data-cf="${t.cf}"]`)?.focus();return}
  if(t.rm){if(sure(e.target))removeOwn(t.rm);return}
@@ -275,9 +298,11 @@ const connect=async()=>{let db=null;const t=setTimeout(()=>say('Still loading yo
 const hasFiles=e=>[...(e.dataTransfer?.types||[])].includes('Files');
 const target=e=>{const a=e.target.closest?.('.item')?.querySelector('h3 a');return a?a.hash.slice(1):cur};
 const mark=x=>{document.querySelectorAll('.over').forEach(y=>y!==x&&y.classList.remove('over'));x?.classList.add('over')};
-addEventListener('dragover',e=>{if(!hasFiles(e))return;e.preventDefault();e.dataTransfer.dropEffect='copy';mark(e.target.closest?.('.item')||$('.drop'))});
+addEventListener('dragover',e=>{if(!hasFiles(e))return;e.preventDefault();e.dataTransfer.dropEffect='copy';mark(e.target.closest?.('.item,[href="#add-product"]')||$('.drop'))});
 addEventListener('dragleave',e=>{if(!e.relatedTarget)mark(null)});
-addEventListener('drop',e=>{if(!hasFiles(e))return;e.preventDefault();mark(null);const id=target(e),a=[...e.dataTransfer.files];if(!id){say('Drop the file on a product card, or open a product first.');return}
+addEventListener('drop',e=>{if(!hasFiles(e))return;e.preventDefault();mark(null);const id=target(e),a=[...e.dataTransfer.files];if($('#pf')){if(a.length)queueFiles(a);return}
+ if(e.target.closest?.('[href="#add-product"]')){location.hash='add-product';setTimeout(()=>queueFiles(a),50);return}
+ if(!id){say('Drop the file on a product card, or on Add a product.');return}
  if(!a.length)return;if(id!==cur){location.hash=id;setTimeout(()=>addFiles(id,a),50)}else addFiles(id,a)});
 FileBox.all().then(a=>{FL=a.map(f=>({...f,low:f.text.toLowerCase()+' '+f.name.toLowerCase()}));filesOk=true;redraw();catchUp().then(()=>sync.soon(300));sync.soon(300)},()=>{});
 route();connect();if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
