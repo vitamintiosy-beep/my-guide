@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AXA Philippines reviewer</title>
+<title>My AXA product guide</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#e0eef6">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
@@ -19,9 +19,9 @@ header{background:var(--panel)}
 .logo{display:flex;gap:10px;align-items:center;font-weight:700}
 h1{font-size:clamp(30px,4vw,44px);font-weight:700;padding-top:24px}header p:not(#sv){margin:8px 0 0;color:var(--mute);font-size:14px}
 input{width:100%;height:48px;font:16px "Plus Jakarta Sans",sans-serif;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
-nav{display:flex;flex-wrap:wrap;gap:4px;margin:16px 0 0 -8px;padding-bottom:14px}
-nav a{color:var(--mute);text-decoration:none;padding:10px 16px;min-height:44px;border-radius:12px;font-weight:600}
-nav a[aria-current]{background:light-dark(#dceffb,#234463);color:var(--link)}
+header nav{display:flex;flex-wrap:wrap;gap:4px;margin:16px 0 0 -8px;padding-bottom:14px}
+header nav a{color:var(--mute);text-decoration:none;padding:10px 16px;min-height:44px;border-radius:12px;font-weight:600}
+header nav a[aria-current]{background:light-dark(#dceffb,#234463);color:var(--link)}
 :focus-visible{outline:3px solid #ffb200;outline-offset:2px}
 main{padding-block:24px 56px}
 .cols{display:grid;grid-template-columns:290px minmax(0,1fr);gap:36px;align-items:start}
@@ -31,7 +31,7 @@ main{padding-block:24px 56px}
 #list a:hover{background:var(--zone)}#list a[aria-current]{background:#1268b3;color:#fff;font-weight:600}
 h2{font-size:clamp(26px,3.4vw,36px)}.sum{font-size:18px;max-width:62ch;margin:10px 0 18px}
 h3{font-size:19px;margin:0 0 8px}section{margin-top:28px}
-.say,.next,.card,.warn,dl{border-radius:16px}dl{overflow:hidden;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:0}
+.say,.warn,dl{border-radius:16px}dl{overflow:hidden;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:0}
 dl div{background:var(--zone);padding:12px 14px}dt{color:var(--mute);font-size:14px}dd{margin:2px 0 0;font-weight:600}
 ul{margin:0;padding-left:20px;max-width:70ch}li{margin:5px 0}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px}
@@ -42,35 +42,31 @@ details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px 
 summary{cursor:pointer;padding:12px 0;min-height:44px;font-weight:600}details p{padding-bottom:6px}
 a{color:var(--link)}small{font-size:14px;color:var(--mute)}
 button{font:600 16px "Plus Jakarta Sans",sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--link);background:var(--bg);color:var(--link);cursor:pointer}
-button.p{background:#1268b3;color:#fff;border-color:#1268b3}
-.card{background:var(--zone);padding:clamp(20px,4vw,40px);min-height:250px;margin:14px 0}.card .q{font:700 clamp(21px,3vw,28px)/1.25 "Plus Jakarta Sans",sans-serif;margin:8px 0 18px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--mute)}
 textarea{width:100%;min-height:130px;font:16px/1.5 "Plus Jakarta Sans",sans-serif;padding:12px 14px;border:1px solid var(--mute);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical}
-select{font:16px "Plus Jakarta Sans",sans-serif;min-height:44px;padding:0 10px;border:1px solid var(--mute);border-radius:10px;background:var(--bg);color:var(--ink);max-width:100%}
-button:disabled,textarea:disabled{opacity:.55;cursor:default}button[aria-pressed=true]{background:#1268b3;color:#fff;border-color:#1268b3}
-#sv{font-size:14px;margin:0;color:var(--mute);max-width:260px}.mine{margin:0 0 24px}.note{white-space:pre-wrap;overflow-wrap:anywhere}
-.next{background:#1268b3;color:#fff;padding:clamp(20px,3vw,32px);margin-top:16px}.next h2{margin:4px 0 8px}.next a{display:inline-block;background:#fff;color:#1268b3;font-weight:600;padding:10px 18px;border-radius:10px;text-decoration:none}
-.prog{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) auto;gap:6px 14px;align-items:center}.bar{height:16px;background:var(--zone);border:1px solid var(--line);display:flex}.bar i{background:#1268b3}.bar b{background:#7cc8f5}
-.bh{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:20px}.bh p{margin:0}.jump{display:none}.file{display:inline-flex;align-items:center;font-weight:600;min-height:44px;padding:0 18px;border:1px solid var(--link);border-radius:10px;color:var(--link);cursor:pointer;position:relative}.file:focus-within{outline:3px solid #ffb200}.file input{position:absolute;inset:0;opacity:0;height:100%;padding:0;cursor:pointer}
+button:disabled,textarea:disabled{opacity:.55;cursor:default}
+#sv{font-size:14px;margin:0;color:var(--mute);max-width:260px}.note{white-space:pre-wrap;overflow-wrap:anywhere}
+.bh{margin-bottom:20px}.jump{display:none}.file{display:inline-flex;align-items:center;font-weight:600;min-height:44px;padding:0 18px;border:1px solid var(--link);border-radius:10px;color:var(--link);cursor:pointer;position:relative}.file:focus-within{outline:3px solid #ffb200}.file input{position:absolute;inset:0;opacity:0;height:100%;padding:0;cursor:pointer}
 .board{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:22px}
 .pill{display:inline-block;background:var(--c);color:#0f2137;font-weight:700;font-size:15px;padding:9px 18px;border-radius:99px;margin:0 0 14px}.pill span{font-weight:600;margin-left:6px}
-.col{border-radius:16px;min-height:220px}.col.over{outline:2px dashed var(--mute);outline-offset:6px}
+.col{border-radius:16px;min-height:220px}
 .item{position:relative;background:var(--panel);border-radius:14px;padding:18px 18px 14px;margin-bottom:14px;overflow:hidden;box-shadow:0 2px 10px light-dark(#2b6c9514,#0004)}
-.item:hover{box-shadow:0 6px 20px light-dark(#2b6c9530,#0008)}.item[draggable=true]{cursor:grab}
+.item:hover{box-shadow:0 6px 20px light-dark(#2b6c9530,#0008)}
 .item::after{content:"";position:absolute;right:10px;bottom:10px;width:15px;height:15px;border-radius:9px 2px 9px 9px;background:var(--s)}
 .item small{display:block;color:var(--t);font-weight:600}.item h3{font-size:17px;line-height:1.3;margin:2px 0 6px}.item h3 a{color:var(--ink);text-decoration:none}.item h3 a::after{content:"";position:absolute;inset:0;border-radius:14px}
-.item p{font-size:14px;line-height:1.45;color:var(--mute);margin:0 0 8px}.item select{position:relative;z-index:1;font-size:16px;min-height:44px;border:0;background:var(--bg);color:var(--ink)}.item .m{font-size:13px;color:var(--mute);margin:8px 24px 0 0}
-.scroll{overflow-x:auto}.back{display:inline-block;padding:10px 0;min-height:44px}
+.item p{font-size:14px;line-height:1.45;color:var(--mute);margin:0 0 8px}.item .m{font-size:13px;color:var(--mute);margin:8px 24px 0 0}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}.pg a{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px;font-weight:600;text-decoration:none}.pg a:last-child{text-align:right}.pg small{display:block;font-weight:400}
+.back{display:inline-block;padding:10px 0;min-height:44px}
 @media(max-width:760px){.cols{display:block}#list{display:none}.top{grid-template-columns:minmax(0,1fr)}#sv{max-width:none}}
 @media(max-width:900px){.board{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*max(16px,3vw));padding-inline:max(16px,3vw);scroll-padding-inline:max(16px,3vw)}.col{flex:0 0 min(84%,340px);scroll-snap-align:start}.jump{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.jump button{border-color:var(--line);font-size:14px;padding:0 14px}}
-@media(max-width:600px){nav,.jump{flex-wrap:nowrap;overflow-x:auto}nav a,.jump button{flex:none}.bh .row{flex-wrap:nowrap;width:100%}.bh .row button{flex:1;padding:0 8px;font-size:14px}.bh p{font-size:14px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}}
+@media(max-width:600px){header nav,.jump{flex-wrap:nowrap;overflow-x:auto}header nav a,.jump button{flex:none}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}}
 </style></head><body>
 <svg id="art" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g style="fill:var(--blob)"><circle cx="170" cy="110" r="270"/><circle cx="1570" cy="920" r="330"/></g><g fill="none" stroke-width="5" style="stroke:var(--arc)"><circle cx="60" cy="420" r="430"/><circle cx="1480" cy="1040" r="420"/></g></svg>
-<div class="shell"><header><div class="in"><div class="top"><div class="logo"><svg width="34" height="24" viewBox="0 0 34 24" aria-hidden="true"><path d="M22 2l10 10-10 10-5-5 5-5-5-5z" fill="#ffb52e"/><path d="M12 0l12 12-12 12L0 12z" fill="#d455dd"/></svg>My reviewer</div>
-<input id="q" type="search" placeholder="Search product, benefit or need" aria-label="Search the reviewer" autocomplete="off"><p id="sv" role="status">Loading your saved study data…</p></div>
-<h1>AXA Philippines reviewer</h1><p>Personal study guide from axa.com.ph, read December 23, 2026. Not an official AXA page. Check the current brochure or proposal before you quote a client.</p>
-<nav aria-label="Views"><a href="#products">Products</a><a href="#my-study">My study</a><a href="#compare">Compare</a><a href="#quiz">Quiz</a><a href="#to-confirm">To confirm</a><a href="#riders">Riders and older plans</a></nav></div></header>
+<div class="shell"><header><div class="in"><div class="top"><div class="logo"><svg width="34" height="24" viewBox="0 0 34 24" aria-hidden="true"><path d="M22 2l10 10-10 10-5-5 5-5-5-5z" fill="#ffb52e"/><path d="M12 0l12 12-12 12L0 12z" fill="#d455dd"/></svg>My AXA guide</div>
+<input id="q" type="search" placeholder="Search product, benefit or need" aria-label="Search the guide" autocomplete="off"><p id="sv" role="status">Loading your notes…</p></div>
+<h1>AXA Philippines products</h1><p>My personal reading guide, from axa.com.ph, read December 23, 2026. Not an official AXA page. Check the current brochure or proposal before you quote a client.</p>
+<nav aria-label="Views"><a href="#products">Products</a><a href="#my-notes">My notes</a><a href="#compare">Compare</a><a href="#to-confirm">To confirm</a><a href="#riders">Riders and older plans</a></nav></div></header>
 <main class="in" id="main"></main></div>
 <script src="data.js"></script><script src="store.js"></script>
 <script>
@@ -82,23 +78,22 @@ const hit=()=>{const w=Q.value.toLowerCase().split(/\s+/).filter(Boolean);
  return P.filter(p=>w.every(x=>T.get(p.id).includes(x))).sort((a,b)=>w.length?(b.n.toLowerCase().includes(w[0])-a.n.toLowerCase().includes(w[0])):0)};
 const qa=a=>a.map(([q,t])=>`<details><summary>${q}</summary><p>${t}</p></details>`).join('');
 const tbl=(h,r)=>`<table class="stack"><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.map(c=>`<tr>${c.map((x,i)=>`<td data-l="${h[i]}">${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-const detail=p=>`<a class="back" href="#products">Back to the board</a><br><small>${CATS[p.c]} · ${p.t}</small><h2>${p.n}</h2><p class="sum">${p.s}</p>
-<div class="mine"><div class="row" role="group" aria-label="Study status">${ST.map(([k,t])=>`<button data-st="${k}">${t}</button>`).join('')}</div></div>
+const detail=p=>`<a class="back" href="#products">All products</a><br><small>${CATS[p.c]} · ${p.t}</small><h2>${p.n}</h2><p class="sum">${p.s}</p>
 <dl>${p.f.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
 <section class="two"><div><h3>What the client gets</h3>${li(p.b)}</div><div><h3>Limits and exclusions</h3>${li(p.x)}</div></section>
 <section class="two"><div><h3>Good fit</h3><p>${p.fit}</p></div><div><h3>Not a good fit</h3><p>${p.no}</p></div></section>
 <section><h3>Explain it to a client</h3><p class="say">${p.say}</p><h3>Questions to ask</h3>${li(p.ask)}</section>
 <section><h3>Common objections</h3>${qa(p.o)}</section>
 <section><h3>How it compares</h3><p>${p.vs}</p></section>
-<section><h3>Check yourself</h3>${qa(p.z)}</section>
-<section><h3><label for="note">My notes</label></h3><textarea id="note" maxlength="20000" placeholder="Type what you learned in training. Leave out client names and policy numbers."></textarea></section>
+<section><h3><label for="note">My notes</label></h3><textarea id="note" maxlength="20000" placeholder="Write anything you want to remember. Leave out client names and policy numbers."></textarea></section>
 <section class="warn"><h3>Confirm before quoting</h3>${li(p.q)}</section>
-<p style="margin-top:16px"><small>Facts: <a href="https://www.axa.com.ph/products/${p.u}">AXA product page</a>. The fit, client explanation, questions and objection answers are study suggestions written from those facts, not AXA scripts.</small></p>`;
-const ST=[['','Not started'],['learning','Learning'],['mastered','Mastered']];
+<p style="margin-top:16px"><small>Facts: <a href="https://www.axa.com.ph/products/${p.u}">AXA product page</a>. The fit, client explanation, questions and objection answers are suggestions written from those facts, not AXA scripts.</small></p>${pager(p)}`;
+const ORD=Object.keys(CATS).flatMap(c=>P.filter(p=>p.c===c));
+const pager=p=>{const i=ORD.indexOf(p),a=ORD[i-1],b=ORD[i+1];return`<nav class="pg" aria-label="Keep reading">${a?`<a href="#${a.id}"><small>Previous</small>${a.n}</a>`:'<span></span>'}${b?`<a href="#${b.id}"><small>Next</small>${b.n}</a>`:''}</nav>`};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-// Saved study data: one document per product in "study": {status, note, missed:[question]}. D holds edits not yet saved.
+// Saved notes: one document per product in "study": {note}. D holds edits not yet saved.
 let col=null,ready=false,cur='',S=new Map(),D={},busy={},tm={};
-const val=id=>({status:'',note:'',missed:[],...S.get(id),...D[id]});
+const val=id=>({note:'',...S.get(id),...D[id]});
 const say=t=>{$('#sv').textContent=t};
 const edit=(id,patch,wait=0)=>{D[id]={...D[id],...patch};say('Saving…');clearTimeout(tm[id]);tm[id]=setTimeout(()=>flush(id),wait)};
 const flush=async id=>{const sent=D[id];if(!ready||!sent||busy[id])return;busy[id]=1;let good=false;
@@ -107,23 +102,18 @@ const flush=async id=>{const sent=D[id];if(!ready||!sent||busy[id])return;busy[i
   S.set(id,{...S.get(id),...sent});for(const k in sent)if(D[id][k]===sent[k])delete D[id][k];if(!Object.keys(D[id]).length)delete D[id];good=true
  }catch(e){say(e?.code==='quota_exceeded'?'Not saved: storage is full.':'Not saved. Retrying in 10 seconds. Keep this page open.');clearTimeout(tm[id]);tm[id]=setTimeout(()=>flush(id),10000)}
  busy[id]=0;if(good){if(D[id])flush(id);else if(!Object.keys(D).length)say('All changes saved.')}};
-const mine=()=>{const n=$('#note');if(!n)return;const v=val(cur);n.disabled=!ready;if(n.value!==v.note&&!D[cur]?.note)n.value=v.note;
- M.querySelectorAll('[data-st]').forEach(b=>{b.disabled=!ready;b.setAttribute('aria-pressed',b.dataset.st===v.status)})};
-const study=()=>{const v=P.map(p=>({p,...val(p.id)})),m=v.filter(x=>x.status==='mastered').length,nx=v.find(x=>x.status==='learning')||v.find(x=>!x.status),miss=v.reduce((a,x)=>a+x.missed.length,0),notes=v.filter(x=>x.note.trim());
- M.innerHTML=`<h2>${ready?`${m} of ${P.length} mastered`:'My study'}</h2>${nx?`<div class="next"><small style="color:#fff">Study next</small><h2>${nx.p.n}</h2><p>${nx.p.s}</p><a href="#${nx.p.id}">Open product</a></div>`:'<p class="sum">You have marked every product as mastered. Use the quiz to stay sharp.</p>'}
-<section class="two"><div><h3>Progress by category</h3><div class="prog">${Object.keys(CATS).map(c=>{const g=v.filter(x=>x.p.c===c),a=g.filter(x=>x.status==='mastered').length,l=g.filter(x=>x.status==='learning').length;return`<span>${CATS[c]}</span><div class="bar"><i style="width:${a/g.length*100}%"></i><b style="width:${l/g.length*100}%"></b></div><span>${a}/${g.length}</span>`}).join('')}</div><p style="margin-top:10px"><small>Dark is mastered, light is learning.</small></p></div>
-<div><h3>Cards to review</h3><p>${miss?`${miss} quiz ${miss===1?'card':'cards'} you missed.`:'No missed cards. Take the quiz to find your weak spots.'}</p><button class="p" data-go="${miss?'missed':'all'}">${miss?'Review missed cards':'Start the quiz'}</button></div></section>
-<section><h3>My notes</h3>${notes.length?notes.map(x=>`<details><summary>${x.p.n}</summary><p class="note">${esc(x.note)}</p><p><a href="#${x.p.id}">Open product</a></p></details>`).join(''):'<p>Notes you write on a product page appear here.</p>'}</section>
+const mine=()=>{const n=$('#note');if(!n)return;const v=val(cur);n.disabled=!ready;if(n.value!==v.note&&!D[cur]?.note)n.value=v.note;};
+const notes=()=>{const v=ORD.map(p=>({p,...val(p.id)})).filter(x=>x.note.trim());
+ M.innerHTML=`<h2>My notes</h2>${v.length?v.map(x=>`<section><h3><a href="#${x.p.id}">${x.p.n}</a></h3><p class="note">${esc(x.note)}</p></section>`).join(''):'<p class="sum">No notes yet. Open any product and write in its My notes box. Everything you write is collected here.</p>'}
 <section><h3>Backup</h3><p>Your notes stay in this browser only. Download a backup regularly, and restore it on another device to move your notes there.</p><div class="row"><button data-bk="1"${ready?'':' disabled'}>Download backup</button><label class="file">Restore backup<input type="file" id="rs" accept=".json,application/json"${ready?'':' disabled'}></label></div></section>`};
-const CC={life:'#d879e2',health:'#4fcaf8',personal:'#ffb93d',biz:'#54d09a'},SC={'':'#4fcaf8',learning:'#ffb93d',mastered:'#54d09a'};
+const CC={life:'#d879e2',health:'#4fcaf8',personal:'#ffb93d',biz:'#54d09a'};
 const TC={life:'light-dark(#9a2ea6,#eda3f4)',health:'light-dark(#0a6e9e,#7cd7fb)',personal:'light-dark(#8d5800,#ffce78)',biz:'light-dark(#0f7049,#7fe3b8)'};
-let by='type';
-const card=p=>{const v=val(p.id);return`<article class="item" data-id="${p.id}"${by==='status'&&ready?' draggable="true"':''} style="--t:${TC[p.c]};--s:${SC[v.status]}"><small>${p.t}</small><h3><a href="#${p.id}" draggable="false">${p.n}</a></h3><p>${p.s}</p><select id="s-${p.id}" aria-label="Study status of ${p.n}"${ready?'':' disabled'}>${ST.map(([k,t])=>`<option value="${k}"${k===v.status?' selected':''}>${t}</option>`).join('')}</select><p class="m">${p.z.length} quiz ${p.z.length===1?'card':'cards'}${v.missed.length?`, ${v.missed.length} missed`:''}${v.note.trim()?' · Has notes':''}</p></article>`};
-const board=()=>{const r=hit(),x=M.querySelector('.board')?.scrollLeft||0,f=document.activeElement?.id,G=by==='type'?Object.entries(CATS).map(([k,t])=>[k,t,CC[k],r.filter(p=>p.c===k)]):ST.map(([k,t])=>[k,t,SC[k],r.filter(p=>val(p.id).status===k)]);
- cur='';M.innerHTML=`<div class="bh"><p>${by==='type'?'Non-life and general insurance mean the same thing. They are split here into personal and business cover.':'Drag a card to another column, or change its status on the card.'}</p><div class="row" role="group" aria-label="Arrange the board"><button data-by="type" aria-pressed="${by==='type'}">By insurance type</button><button data-by="status" aria-pressed="${by==='status'}">By study status</button></div></div>
+const card=p=>`<article class="item" style="--t:${TC[p.c]};--s:${CC[p.c]}"><small>${p.t}</small><h3><a href="#${p.id}">${p.n}</a></h3><p>${p.s}</p>${val(p.id).note.trim()?'<p class="m">Has notes</p>':''}</article>`;
+const board=()=>{const r=hit(),x=M.querySelector('.board')?.scrollLeft||0,G=Object.entries(CATS).map(([k,t])=>[k,t,CC[k],r.filter(p=>p.c===k)]);
+ cur='';M.innerHTML=`<p class="bh">Non-life and general insurance mean the same thing. They are split here into personal and business cover.</p>
 <div class="jump">${G.map(([k,t,,g])=>`<button data-j="${k}">${t} (${g.length})</button>`).join('')}</div>
-<div class="board" style="--n:${G.length}">${G.map(([k,t,c,g])=>`<section class="col" data-k="${k}" style="--c:${c};margin:0"><h2 class="pill">${t}<span>${g.length}</span></h2>${g.map(card).join('')||`<p>${Q.value?'No match here.':'No products here yet.'}</p>`}</section>`).join('')}</div>`;
- M.querySelector('.board').scrollLeft=x;if(f&&/^s-/.test(f))document.getElementById(f)?.focus()};
+<div class="board" style="--n:${G.length}">${G.map(([k,t,c,g])=>`<section class="col" data-k="${k}" style="--c:${c};margin:0"><h2 class="pill">${t}<span>${g.length}</span></h2>${g.map(card).join('')||'<p>No match here.</p>'}</section>`).join('')}</div>`;
+ M.querySelector('.board').scrollLeft=x};
 const products=id=>{if(!id)return board();const r=hit(),p=P.find(p=>p.id===id)||(r.length?r[0]:null);
  M.innerHTML=`<div class="cols ${id?'open':'home'}"><div id="list">${r.length?Object.keys(CATS).map(c=>{const g=r.filter(p=>p.c===c);return g.length?`<h3>${CATS[c]}</h3>`+g.map(x=>`<a href="#${x.id}"${p&&x.id===p.id?' aria-current="page"':''}>${x.n}</a>`).join(''):''}).join(''):'<p>No match. Try one word, such as “cancer”, “flood” or “guaranteed”.</p>'}</div><article id="detail">${p?detail(p):''}</article></div>`;cur=p?p.id:'';mine()};
 const compare=()=>M.innerHTML=`<h2>Compare plans</h2>
@@ -133,41 +123,25 @@ const compare=()=>M.innerHTML=`<h2>Compare plans</h2>
 <section><h3>Investment-linked plans (values not guaranteed)</h3>${tbl(['Plan','Payment','Life cover','Main goal'],[['AllShield','7, 10 or to age 90','Up to 65x annual premium','Protection'],['MyLifeChoice','7 years or more','7x to 30x basic premium','One chosen goal'],['Vision Achiever','7 or to age 90','Up to 15x annual premium','Growth'],['Asset Master','One time, ₱250,000 up','At least 125% of premium','Wealth transfer'],['Goal Getter','₱10,000 start, ₱50,000 in a year','125% of premiums or fund value','First investment']])}</section>
 <section><h3>Plans with guaranteed payouts</h3>${tbl(['Plan','You pay','Guaranteed yearly cash','Life cover'],[['Asset Protect','Once, from ₱1M','4.75% or 5% of premium, 7 years','125% of premium'],['AXA Secure Future','7 years','8% of sum insured, years 8 to 20','250% of sum insured'],['AXA Secure Lifetime','2 years in the sample','9% of sum insured, from end of year 3 to age 100','250% of sum insured'],['Legacy Steward','Once, from ₱3M','1% of premium, from end of year 1 to age 100','125% to 250% of premium']])}<p style="margin-top:12px">Do not compare these percentages directly. Some are based on the premium and others on the sum insured.</p></section>
 <section><h3>Smart Traveller, international</h3>${tbl(['Benefit','Elite','Classic','Essential'],[['Medical','₱3.5M','₱2.5M','₱500K'],['Accidental death, adult','₱5M','₱2.5M','₱1M'],['Trip cancellation','₱200K','₱100K','₱50K'],['Baggage loss','₱50K','₱30K','₱20K'],['Personal liability','₱2M','₱1M','₱500K'],['Schengen accredited','Yes','Yes','Not marked']])}</section>`;
-const all=P.flatMap(p=>p.z.map(z=>({p,z})));let deck=[],i=0,show=false,ok=0,pick='all';
-const pool=()=>all.filter(({p,z})=>pick==='all'||p.c===pick||(pick==='missed'&&val(p.id).missed.includes(z[0])));
-const shuffle=()=>{deck=pool();for(let j=deck.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[deck[j],deck[k]]=[deck[k],deck[j]]}i=0;ok=0;show=false};
-const sel=()=>`<div class="row" style="margin-top:12px"><label for="set">Cards</label><select id="set">${[['all','All products'],['missed','Cards I missed'],...Object.entries(CATS)].map(([k,t])=>`<option value="${k}"${k===pick?' selected':''}>${t}</option>`).join('')}</select></div>`;
-const quiz=()=>{if(!deck.length)shuffle();
- if(!deck.length){M.innerHTML=`<h2>Quiz</h2>${sel()}<div class="card"><p class="q">No missed cards to review.</p></div>`;return}
- if(i>=deck.length){M.innerHTML=`<h2>Quiz</h2>${sel()}<div class="card"><p class="q">Round finished: ${ok} known, ${deck.length-ok} to review.</p><button class="p" data-a="again">Start again</button></div>`;return}
- const {p,z}=deck[i];M.innerHTML=`<h2>Quiz</h2>${sel()}<p style="margin-top:8px">Card ${i+1} of ${deck.length}. Known so far: ${ok}.</p><div class="card"><small>${p.n}</small><p class="q">${z[0]}</p>${show?`<p>${z[1]}</p><div class="row"><button class="p" data-a="yes">I knew it</button><button data-a="no">Review later</button><a href="#${p.id}">Open product</a></div>`:'<button class="p" data-a="show">Show answer</button>'}</div><button data-a="again">Shuffle and restart</button>`};
-let drag='';const colOf=e=>drag&&e.target.closest?.('.col');
-M.addEventListener('dragstart',e=>{drag=e.target.closest?.('.item')?.dataset.id||'';if(drag)e.dataTransfer.setData('text/plain',drag)});
-M.addEventListener('dragover',e=>{const c=colOf(e);if(!c)return;e.preventDefault();M.querySelectorAll('.over').forEach(x=>x!==c&&x.classList.remove('over'));c.classList.add('over')});
-M.addEventListener('drop',e=>{const c=colOf(e);if(!c)return;e.preventDefault();const id=drag;drag='';if(val(id).status!==c.dataset.k)edit(id,{status:c.dataset.k});board()});
-M.addEventListener('dragend',()=>{drag='';M.querySelectorAll('.over').forEach(x=>x.classList.remove('over'))});
-M.addEventListener('change',async e=>{if(e.target.id==='rs'){const f=e.target.files[0];if(!f)return;try{const m=mergeBackup(await f.text(),P.map(p=>p.id));for(const id in m)await col.doc(id).set(m[id]);study();say(`Backup restored: ${Object.keys(m).length} products.`)}catch{say('That file could not be restored. Choose a reviewer backup file.')}return}if(/^s-/.test(e.target.id)){edit(e.target.id.slice(2),{status:e.target.value});board();return}if(e.target.id==='set'){pick=e.target.value;shuffle();quiz();$('#set').focus()}});
+M.addEventListener('change',async e=>{if(e.target.id!=='rs')return;const f=e.target.files[0];if(!f)return;try{const m=mergeBackup(await f.text(),P.map(p=>p.id));for(const id in m)await col.doc(id).set(m[id]);notes();say(`Backup restored. Notes checked: ${Object.keys(m).length}.`)}catch{say('That file could not be restored. Choose a notes backup file.')}});
 M.addEventListener('input',e=>{if(e.target.id==='note')edit(cur,{note:e.target.value},900)});
-M.addEventListener('click',e=>{const t=e.target.dataset||{};if(t.bk){Promise.all(Object.keys(D).map(flush)).then(()=>{const a=document.createElement('a'),d=new Date();a.href=URL.createObjectURL(new Blob([JSON.stringify({app:KEY,study:readAll()},null,1)],{type:'application/json'}));a.download=`reviewer-backup-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)});return}
- if(t.by){by=t.by;board();M.querySelector(`[data-by=${by}]`).focus();return}if(t.j!==undefined){M.querySelector(`.col[data-k="${t.j}"]`).scrollIntoView({inline:'start',block:'nearest'});return}
- if(t.st!==undefined){edit(cur,{status:t.st});mine();return}
- if(t.go){pick=t.go;shuffle();location.hash='quiz';return}
- const a=t.a;if(!a)return;if(a==='show')show=true;else if(a==='again')shuffle();else{const {p,z}=deck[i],m=val(p.id).missed,had=m.includes(z[0]);if(a==='yes'){ok++;if(ready&&had)edit(p.id,{missed:m.filter(x=>x!==z[0])})}else if(ready&&!had)edit(p.id,{missed:[...m,z[0]]});i++;show=false}quiz();M.querySelector('button.p')?.focus()});
-const confirmV=()=>M.innerHTML=`<h2>Details to confirm</h2><p class="sum">Missing from the pages I read, or different between AXA’s own pages. Your training notes may answer many of these.</p>${tbl(['Product','To confirm'],P.map(p=>[`<a href="#${p.id}">${p.n}</a>`,li(p.q)]))}`;
+M.addEventListener('click',e=>{const t=e.target.dataset||{};if(t.bk){Promise.all(Object.keys(D).map(flush)).then(()=>{const a=document.createElement('a'),d=new Date();a.href=URL.createObjectURL(new Blob([JSON.stringify({app:KEY,study:readAll()},null,1)],{type:'application/json'}));a.download=`axa-guide-notes-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)});return}
+ if(t.j!==undefined){M.querySelector(`.col[data-k="${t.j}"]`).scrollIntoView({inline:'start',block:'nearest'});return}});
+const confirmV=()=>M.innerHTML=`<h2>Details to confirm</h2><p class="sum">Missing from the pages I read, or different between AXA’s own pages. Your own notes may answer many of these.</p>${tbl(['Product','To confirm'],P.map(p=>[`<a href="#${p.id}">${p.n}</a>`,li(p.q)]))}`;
 const riders=()=>M.innerHTML=`<h2>Riders and older plans</h2><section><h3>Riders</h3>${tbl(['Rider','What it does','Offered with'],[['Care Rider','Fixed cash for each day in hospital','Health Max, Elite, Health Start, FlexiProtect, MyLifeChoice'],['Secure Rider','Cash for accidental death or injury','Health Max, FlexiProtect'],['Waiver of Premium','AXA pays future premiums if the insured becomes totally and permanently disabled','Health Start, FlexiProtect, Secure Future'],['Payor’s Clause','Waives premiums if the paying owner dies or is disabled, for policies on a child. Secure Future’s page mentions disability only','Health Max, Elite, Secure Future'],['Critical Conditions','Cash for 57 major conditions','FlexiProtect'],['Critical Shield Max','Lump sum for critical illness','MyLifeChoice'],['Protector Rider','Extra life cover','MyLifeChoice'],['Bright Rider Plus','Yearly payouts for a child’s education if the insured dies','MyLifeChoice; built into Education'],['Critical Illness Rider','Cash for 56 major illnesses','Health Care Access'],['Annual Benefit Limit Rider','Raises the limit 10% every 3 years','Health Care Access']])}</section>
 <section><h3>Names you may see on older policies</h3><p>These names appear on AXA pages, but I found no current product page for them in the menu: Axelerator, Life BasiX, AcademiX, Ambition X, Honey Pot, 3GX, Retire Smart, Life eXentials, and My Security and other personal accident plans. Confirm whether any are still sold.</p></section>
 <section><h3>AXA contacts listed on the site</h3>${tbl(['For','Contact'],[['Customer service','(+632) 8 581-5292, customer.service@axa.com.ph'],['Health Max and Health Start claims, 24/7','(+632) 8 581-5207'],['Car claims, policies from Nov 15, 2024','(+63) 2 8459 4735 or (+63) 917 1149 994, oneclaims@axa.com.ph'],['Travel help, 24/7','(+632) 8 651-4823, ops.travel@acrossasiaassist.ph'],['Group plans','corporate.solutions@axa.com.ph']])}</section>`;
-const V={'my-study':study,compare,quiz,'to-confirm':confirmV,riders};
+const V={'my-notes':notes,compare,'to-confirm':confirmV,riders};
 const route=()=>{const h=location.hash.slice(1),v=V[h]?h:'products';document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));V[v]?V[v]():products(P.some(p=>p.id===h)?h:'')};
 addEventListener('hashchange',()=>{const s=$('#list')?.scrollTop||0;route();const l=$('#list');if(l)l.scrollTop=s;if(P.some(p=>p.id===location.hash.slice(1)))M.scrollIntoView();else if(location.hash!=='#products'||scrollY>400)scrollTo(0,0)});
 Q.addEventListener('input',()=>{if(location.hash!=='#products')history.replaceState(null,'','#products');route()});
 
-const redraw=()=>{const h=location.hash.slice(1);if(h==='my-study')study();else if(M.querySelector('.board')){if(!drag)board()}else mine()};
+const redraw=()=>{const h=location.hash.slice(1);if(h==='my-notes')notes();else if(M.querySelector('.board'))board();else mine()};
 const off='Notes can’t be saved in this browser. Turn off private browsing, then reopen this page.';
-const connect=async()=>{let db=null;const t=setTimeout(()=>say('Still loading your saved study data. Check your internet connection.'),10000);
+const connect=async()=>{let db=null;const t=setTimeout(()=>say('Still loading your notes. Check your internet connection.'),10000);
  try{db=localStore()}catch{}
  if(!db){clearTimeout(t);say(off);return}
- col=db.collection('study');col.onSnapshot(s=>{if(s.metadata.fromCache)return;clearTimeout(t);S=new Map(s.docs.map(x=>[x.id,x.data()]));if(!ready){ready=true;say('Notes and progress save on this device.');Object.keys(D).forEach(flush)}redraw()},()=>{clearTimeout(t);ready=false;say('Saving has stopped. Copy any unsaved note, then reopen this page.');mine()})};
+ col=db.collection('study');col.onSnapshot(s=>{if(s.metadata.fromCache)return;clearTimeout(t);S=new Map(s.docs.map(x=>[x.id,x.data()]));if(!ready){ready=true;say('Your notes save on this device.');Object.keys(D).forEach(flush)}redraw()},()=>{clearTimeout(t);ready=false;say('Saving has stopped. Copy any unsaved note, then reopen this page.');mine()})};
 route();connect();if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)Object.keys(D).forEach(flush)});}
 </script></body></html>

@@ -1,5 +1,5 @@
-// Saves notes and progress in this browser only (localStorage). Nothing is sent anywhere.
-const KEY='reviewer-study-v1';
+// Saves notes in this browser only (localStorage). Nothing is sent anywhere.
+const KEY='axa-guide-notes-v1';
 const readAll=()=>JSON.parse(localStorage.getItem(KEY)||'{}');
 const localStore=()=>{
   try{localStorage.setItem(KEY+'-test','1');localStorage.removeItem(KEY+'-test');readAll()}catch{return null}
@@ -16,9 +16,6 @@ const localStore=()=>{
 const mergeBackup=(text,ids)=>{
   const b=JSON.parse(text);if(!b||b.app!==KEY||typeof b.study!=='object'||!b.study)throw new Error('not a backup');
   const out={};
-  for(const id of ids){const n=b.study[id];if(!n||typeof n!=='object')continue;const o=readAll()[id]||{};
-    const a=typeof n.note==='string'?n.note.slice(0,20000):'',c=o.note||'';
-    out[id]={status:['','learning','mastered'].includes(n.status)&&n.status?n.status:o.status||'',
-      note:!a||c.includes(a)?c:!c||a.includes(c)?a:c+'\n\n'+a,
-      missed:[...new Set([...(o.missed||[]),...(Array.isArray(n.missed)?n.missed.filter(x=>typeof x==='string'):[])])]}}
+  for(const id of ids){const n=b.study[id];if(!n||typeof n!=='object')continue;const c=readAll()[id]?.note||'',a=typeof n.note==='string'?n.note.slice(0,20000):'';
+    out[id]={note:!a||c.includes(a)?c:!c||a.includes(c)?a:c+'\n\n'+a}}
   return out};
