@@ -4,4 +4,5 @@ A personal reading guide to AXA Philippines products. Not an official AXA page.
 
 - `data.js` holds the product facts, one record per product.
 - `index.html` is the site, `store.js` saves notes in the browser, `sw.js` makes it work offline.
-- Notes stay on each device. Never commit a notes backup: this repository may be public.
+- `files.js` stores and reads dropped files in the browser. `vendor/` is PDF.js (Apache 2.0).
+- Notes and files stay on each device. Never commit a notes backup: this repository may be public.

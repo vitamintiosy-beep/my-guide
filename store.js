@@ -20,7 +20,7 @@ const mergeBackup=(text,ids,cats)=>{
     const own=/^own-[a-z0-9]+$/.test(id);if(!n||typeof n!=='object'||!(own||ids.includes(id)))continue;
     const o=now[id]||{},c=o.note||'',a=str(n.note,20000),details=[...(o.details||[])];
     for(const d of Array.isArray(n.details)?n.details:[]){const h=str(d?.h,120),t=str(d?.t,5000);if(!h||!t||details.some(x=>x.h===h&&x.t===t))continue;
-      const k=str(d.id,40);details.push({id:/^[a-z0-9]+$/.test(k)&&!details.some(x=>x.id===k)?k:Date.now().toString(36)+Math.random().toString(36).slice(2,8),h,t})}
-    out[id]={...o,note:!a||c.includes(a)?c:!c||a.includes(c)?a:c+'\n\n'+a,details};
+      const k=str(d.id,40);details.push({id:/^[a-z0-9]+$/.test(k)&&!details.some(x=>x.id===k)?k:Date.now().toString(36)+Math.random().toString(36).slice(2,8),h,t,...(str(d.src,200)?{src:str(d.src,200)}:{})})}
+    out[id]={...o,note:!a||c.includes(a)?c:!c||a.includes(c)?a:c+'\n\n'+a,details,done:[...new Set([...(o.done||[]),...(Array.isArray(n.done)?n.done.filter(x=>typeof x==='string').map(x=>x.slice(0,500)).slice(0,50):[])])]};
     if(own&&!o.own)Object.assign(out[id],{own:true,n:str(n.n,120)||'Untitled',c:cats.includes(n.c)?n.c:cats[0],t:str(n.t,60),s:str(n.s,1000)})}
   return out};
