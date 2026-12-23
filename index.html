@@ -50,7 +50,7 @@ button:disabled,textarea:disabled{opacity:.55;cursor:default}
 .bh{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;margin-bottom:20px}.bh p{margin:0}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--link);border-radius:10px;font-weight:600;text-decoration:none}.bh .btn,button.p{background:#1268b3;color:#fff;border-color:#1268b3}
 .drop{border:2px dashed var(--mute);border-radius:16px;padding:18px;margin-bottom:14px;background:var(--panel)}.drop p:last-child{margin:10px 0 0}.over{outline:3px solid #1268b3;outline-offset:3px}
-.pic{max-width:100%;max-height:420px;border-radius:10px;display:block;margin:8px 0}.txt{max-height:420px;overflow:auto}.sg{background:light-dark(#e9f5ff,#1d3d5c);border-radius:12px;padding:14px;margin:8px 0 12px}.s1{border-top:1px solid var(--line);padding:10px 0}.s1 p{margin:4px 0 8px}
+.pic{max-width:100%;max-height:420px;border-radius:10px;display:block;margin:8px 0}.txt{max-height:420px;overflow:auto}.sg{background:light-dark(#e9f5ff,#1d3d5c);border-radius:12px;padding:14px;margin:8px 0 12px}.sg h3{overflow-wrap:anywhere}#up .sg{margin:0 0 18px;padding:18px}.s1{border-top:1px solid var(--line);padding:10px 0}.s1 p{margin:4px 0 8px}
 .cq{margin:12px 0}.cq button{margin-left:6px}.cq .note{margin:4px 0}
 [hidden]{display:none!important}form{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:14px;max-width:760px}form label{display:block;font-weight:600;margin:14px 0 6px}form label:first-child{margin-top:0}form .row{margin-top:14px}
 select{font:16px "Plus Jakarta Sans",sans-serif;width:100%;height:48px;padding:0 12px;border:1px solid var(--mute);border-radius:10px;background:var(--bg);color:var(--ink)}
@@ -86,7 +86,7 @@ const hit=()=>{const w=Q.value.toLowerCase().split(/\s+/).filter(Boolean);
 const qa=a=>a.map(([q,t])=>`<details><summary>${q}</summary><p>${t}</p></details>`).join('');
 const tbl=(h,r)=>`<table class="stack"><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.map(c=>`<tr>${c.map((x,i)=>`<td data-l="${h[i]}">${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 const detail=p=>`<a class="back" href="#products">All products</a><br><small>${CATS[p.c]} · ${p.t}</small><h2>${p.n}</h2><p class="sum">${p.s}</p>
-<dl id="facts">${p.f.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+<div id="up"></div><dl id="facts">${p.f.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
 ${extra}
 <section class="two"><div><h3>What the client gets</h3>${li(p.b)}</div><div><h3>Limits and exclusions</h3>${li(p.x)}</div></section>
 <section class="two"><div><h3>Good fit</h3><p>${p.fit}</p></div><div><h3>Not a good fit</h3><p>${p.no}</p></div></section>
@@ -123,15 +123,25 @@ const urlOf=f=>{if(!urls.has(f.id))urls.set(f.id,URL.createObjectURL(f.blob));re
 const size=n=>n<1e6?Math.max(1,Math.round(n/1e3))+' KB':(n/1e6).toFixed(1)+' MB';
 const hints=f=>{const v=val(f.p);return f.sg.map((g,i)=>({...g,i})).filter(g=>!f.skip.includes(g.i)&&!v.details.some(d=>d.h===g.h&&(d.src===f.name||d.t===g.t)))};
 const drawFiles=()=>{const b=$('#fl');if(!b)return;const open=new Set([...b.querySelectorAll('details[open]')].map(x=>x.dataset.k));
- const h=(working?`<p role="status">${esc(working)}</p>`:'')+filesOf(cur).map(f=>{const g=hints(f);return`<div class="det"><h4>${esc(f.name)}</h4><p><small>${size(f.blob.size)}, added ${new Date(f.at).toLocaleDateString()}</small></p>${/^image\/(jpeg|png|webp)$/.test(f.blob.type)?`<img class="pic" src="${urlOf(f)}" alt="${esc(f.name)}">`:''}
-${g.length?`<div class="sg"><h4>Suggested details</h4><p>Found in this file. Check each one against the file before you add it.</p>${g.map(x=>`<div class="s1"><b>${esc(x.h)}</b><p class="note">${esc(x.t)}</p><div class="row"><button data-sg="${f.id}" data-i="${x.i}" aria-label="Add ${esc(x.h)}">Add</button><button data-sk="${f.id}" data-i="${x.i}" aria-label="Ignore ${esc(x.h)}">Ignore</button></div></div>`).join('')}</div>`:''}
+ const h=(working?`<p role="status">${esc(working)}</p>`:'')+filesOf(cur).map(f=>{return`<div class="det"><h4>${esc(f.name)}</h4><p><small>${size(f.blob.size)}, added ${new Date(f.at).toLocaleDateString()}</small></p>${/^image\/(jpeg|png|webp)$/.test(f.blob.type)?`<img class="pic" src="${urlOf(f)}" alt="${esc(f.name)}">`:''}
+${f.v===2&&f.text.trim()&&!f.kp.length&&!f.sg.length?'<p><small>No clear update was found in this file. Read the text below.</small></p>':''}
 ${f.text.trim()?`<details data-k="${f.id}"${open.has(f.id)?' open':''}><summary>Read the text here</summary><p class="note txt">${esc(f.text)}</p></details>`:`<p><small>${f.note}</small></p>`}
 <div class="row" style="margin-top:10px"><a class="btn" href="${urlOf(f)}" target="_blank" rel="noopener">Open file</a><button data-fd="${f.id}" aria-label="Delete ${esc(f.name)}">Delete</button></div></div>`}).join('');
  if(b.dataset.k!==h){b.dataset.k=h;b.innerHTML=h}};
 const drawConfirm=()=>{const b=$('#cf'),p=P.find(x=>x.id===cur);if(!b||!p)return;const v=val(cur);
  const h='<ul>'+p.q.map((q,i)=>{const ok=v.done.includes(q),tq=topicsOf(q),m=v.details.filter(d=>topicsOf(d.h).some(t=>tq.includes(t)));return`<li class="cq">${ok?`<s>${q}</s> <b>Confirmed</b>`:q}${!ok&&m.length?`<p class="note"><b>You added:</b> ${m.map(d=>esc(d.h+': '+d.t.slice(0,160))).join('\n')}</p>`:''} <button data-cf="${i}" aria-label="${ok?'Undo':'Mark as confirmed'}: ${esc(q)}">${ok?'Undo':'Mark as confirmed'}</button></li>`}).join('')+'</ul>';
  if(b.dataset.k!==h){b.dataset.k=h;b.innerHTML=h}};
+// Shown by itself after a file is read: the key sentences and the details found in it.
+const live=f=>!f.hide&&((f.kp||[]).length||hints(f).length);
+const drawUp=()=>{const b=$('#up');if(!b)return;const h=filesOf(cur).filter(live).sort((a,b)=>b.at-a.at).map(f=>`<section class="sg"><h3>Update from ${esc(f.name)}</h3><p><small>Copied automatically on ${new Date(f.at).toLocaleDateString()}. Not checked yet: compare amounts and dates with the file.</small></p>${(f.kp||[]).length?`<ul>${f.kp.map(k=>`<li>${esc(k)}</li>`).join('')}</ul>`:''}${hints(f).map(x=>`<div class="s1"><b>${esc(x.h)}</b><p class="note">${esc(x.t)}</p><div class="row"><button data-sg="${f.id}" data-i="${x.i}" aria-label="Add ${esc(x.h)}">Add</button><button data-sk="${f.id}" data-i="${x.i}" aria-label="Ignore ${esc(x.h)}">Ignore</button></div></div>`).join('')}<div class="row" style="margin-top:12px">${(f.kp||[]).length?`<button class="p" data-kp="${f.id}">Checked, keep it</button>`:''}<button data-hd="${f.id}">Remove update</button></div></section>`).join('');
+ if(b.dataset.k!==h){b.dataset.k=h;b.innerHTML=h}};
 const drawFacts=()=>{const b=$('#facts');if(!b)return;b.querySelectorAll('.my').forEach(x=>x.remove());b.insertAdjacentHTML('beforeend',val(cur).details.filter(d=>d.t.length<=90&&!d.t.includes('\n')).map(d=>`<div class="my"><dt>${esc(d.h)} (added by me)</dt><dd>${esc(d.t)}</dd></div>`).join(''))};
+const readInto=async f=>{const x=extOf(f.name),file=new File([f.blob],f.name,{type:f.blob.type});
+ try{f.text=await readText(file);f.note=f.text.trim()?'':x==='xlsx'?'Saved. Spreadsheets are kept but not read.':'Saved, but no clear text was found.';f.v=2}
+ catch{f.text=f.text||'';f.note=navigator.onLine===false?'Saved. Connect to the internet and reopen this page to read it.':'Saved, but the text could not be read.'}
+ f.sg=suggest(f.text);f.kp=keyPoints(f.text);f.low=f.text.toLowerCase()+' '+f.name.toLowerCase()};
+// Files added before the page could read pictures are read again once, by themselves.
+const catchUp=async()=>{for(const f of [...FL]){if(f.v===2||(f.tries||0)>1||working)continue;f.tries=(f.tries||0)+1;await saveFile(f);working=`Reading ${f.name}… This can take up to a minute.`;drawFiles();const old=f.sg.map(g=>g.h+g.t).join();await readInto(f);if(f.sg.map(g=>g.h+g.t).join()!==old)f.skip=[];working='';if(FL.includes(f))await saveFile(f);redraw()}};
 const addFiles=async(id,list)=>{
  if(!filesOk){say('Files can’t be saved in this browser. Turn off private browsing, then reopen this page.');return}
  if(working){say('Still reading the last file. Try again in a moment.');return}
@@ -140,18 +150,17 @@ const addFiles=async(id,list)=>{
   if(!Object.hasOwn(KINDS,x)){bad.push(`${file.name}: this file type is not supported`);continue}
   if(file.size>MAX_FILE){bad.push(`${file.name}: larger than 25 MB`);continue}
   if(FL.some(f=>f.p===id&&f.name===file.name&&f.blob.size===file.size)){bad.push(`${file.name}: already here`);continue}
-  working=`Reading ${file.name}…`;drawFiles();let text='',note='';
-  try{text=await readText(file);if(!text.trim())note=/^image/.test(KINDS[x])?'Saved. Text inside pictures can’t be read here. Add the key points as details.':x==='xlsx'?'Saved. Spreadsheets are kept but not read.':'Saved, but no text was found. It may be a scan.'}catch{note='Saved, but the text could not be read.'}
-  const f={id:uid(),p:id,name:file.name.slice(0,200),at:Date.now(),blob:new Blob([await file.arrayBuffer()],{type:KINDS[x]}),text,note,sg:suggest(text),skip:[]};
-  try{await FileBox.put(f);FL.push({...f,low:text.toLowerCase()+' '+f.name.toLowerCase()});n++;found+=f.sg.length}catch{bad.push(`${file.name}: not saved, this device may be out of space`)}}
- working='';drawFiles();
- say([n?`${n} ${n===1?'file':'files'} saved on this device.${found?` ${found} suggested ${found===1?'detail':'details'} to check.`:''}`:'',...bad].filter(Boolean).join(' '))};
+  working=`Reading ${file.name}… Pictures and scans can take up to a minute.`;drawFiles();
+  const f={id:uid(),p:id,name:file.name.slice(0,200),at:Date.now(),blob:new Blob([await file.arrayBuffer()],{type:KINDS[x]}),text:'',note:'',sg:[],kp:[],skip:[]};await readInto(f);
+  try{const{low,...x}=f;await FileBox.put(x);FL.push(f);n++;if(live(f))found++}catch{bad.push(`${file.name}: not saved, this device may be out of space`)}}
+ working='';mine();
+ say([n?`${n} ${n===1?'file':'files'} saved on this device.${found?' The page is updated. Please check it.':''}`:'',...bad].filter(Boolean).join(' '))};
 const saveFile=async f=>{const{low,...x}=f;try{await FileBox.put(x)}catch{say('That change could not be saved.')}};
-const extra=`<section id="files"><h3>My files</h3><div class="drop"><p><b>Drag files here</b>, or choose them. PDF, Word, PowerPoint, text files and pictures, up to 25 MB each.</p><label class="file">Choose files<input type="file" id="fi" multiple accept=".pdf,.docx,.pptx,.xlsx,.txt,.md,.csv,.jpg,.jpeg,.png,.webp,.heic"></label><p><small>Files stay on this device and are not uploaded. Leave out client documents.</small></p></div><div id="fl"></div></section><section id="extra"><h3>My details</h3><div id="dl"></div><button data-new="1">Add a detail</button><form id="df" hidden><label for="dh">Title</label><input id="dh" maxlength="120" required placeholder="Example: Entry age"><label for="dt">Details</label><textarea id="dt" maxlength="5000" required placeholder="Write the information here. Leave out client names and policy numbers."></textarea><div class="row"><button class="p">Save detail</button><button type="button" data-cancel="1">Cancel</button></div></form></section>`;
+const extra=`<section id="files"><h3>My files</h3><div class="drop"><p><b>Drag files here</b>, or choose them. The page reads them and shows the update at the top by itself. PDF, Word, PowerPoint, text files and pictures, up to 25 MB each.</p><label class="file">Choose files<input type="file" id="fi" multiple accept=".pdf,.docx,.pptx,.xlsx,.txt,.md,.csv,.jpg,.jpeg,.png,.webp,.heic"></label><p><small>Files stay on this device and are not uploaded. Leave out client documents.</small></p></div><div id="fl"></div></section><section id="extra"><h3>My details</h3><div id="dl"></div><button data-new="1">Add a detail</button><form id="df" hidden><label for="dh">Title</label><input id="dh" maxlength="120" required placeholder="Example: Entry age"><label for="dt">Details</label><textarea id="dt" maxlength="5000" required placeholder="Write the information here. Leave out client names and policy numbers."></textarea><div class="row"><button class="p">Save detail</button><button type="button" data-cancel="1">Cancel</button></div></form></section>`;
 const form=()=>{const f=F[cur],x=$('#df');if(!x)return;x.hidden=!f;M.querySelector('[data-new]').hidden=!!f;$('#dh').value=f?.h||'';$('#dt').value=f?.t||''};
 const list=()=>{const b=$('#dl');if(!b)return;const h=val(cur).details.map(d=>`<div class="det"><h4>${esc(d.h)}</h4><p class="note">${esc(d.t)}</p>${d.src?`<p><small>From ${esc(d.src)}</small></p>`:''}<div class="row"><button data-ed="${esc(d.id)}" aria-label="Edit ${esc(d.h)}">Edit</button><button data-del="${esc(d.id)}" aria-label="Delete ${esc(d.h)}">Delete</button></div></div>`).join('')||'<p>Add anything the guide is missing, such as entry ages, premiums or training tips.</p>';
  if(b.dataset.k!==h){b.dataset.k=h;b.innerHTML=h}M.querySelectorAll('#extra button').forEach(x=>x.disabled=!ready)};
-const own=p=>`<a class="back" href="#products">All products</a><br><small>${CATS[p.c]} · ${p.t}</small><h2>${p.n}</h2><p class="sum note">${p.s}</p><div class="row"><a class="btn" href="#edit-${p.id}">Edit product</a><button data-rm="${p.id}">Delete product</button></div>
+const own=p=>`<a class="back" href="#products">All products</a><br><small>${CATS[p.c]} · ${p.t}</small><h2>${p.n}</h2><p class="sum note">${p.s}</p><div id="up"></div><div class="row"><a class="btn" href="#edit-${p.id}">Edit product</a><button data-rm="${p.id}">Delete product</button></div>
 ${extra}<section><h3><label for="note">My notes</label></h3><textarea id="note" maxlength="20000" placeholder="Write anything you want to remember. Leave out client names and policy numbers."></textarea></section><p style="margin-top:16px"><small>You added this product. It did not come from AXA’s website.</small></p>${pager(p)}`;
 const editor=id=>{const k=id||'new',v=F[k]||(id?val(id):{});cur='';
  M.innerHTML=`<a class="back" href="#${id||'products'}">Cancel</a><h2>${id?'Edit product':'Add a product'}</h2><form id="pf" data-id="${id||''}"><label for="pn">Product name</label><input id="pn" maxlength="120" required><label for="pc">Column</label><select id="pc">${Object.entries(CATS).map(([c,t])=>`<option value="${c}">${t}</option>`).join('')}</select><label for="pt">Type (optional)</label><input id="pt" maxlength="60" placeholder="Example: Critical illness"><label for="ps">Short description</label><textarea id="ps" maxlength="1000" required></textarea><p><small>After saving, you can add as many details as you like on its page.</small></p><div class="row"><button class="p"${ready?'':' disabled'}>Save product</button></div></form>`;
@@ -167,13 +176,13 @@ M.addEventListener('submit',e=>{e.preventDefault();if(!ready)return;
 const sure=b=>{if(b.dataset.ok)return true;const t=b.textContent;b.dataset.ok=1;b.textContent='Tap again to delete';setTimeout(()=>{delete b.dataset.ok;b.textContent=t},4000);return false};
 const removeOwn=async id=>{clearTimeout(tm[id]);while(busy[id])await new Promise(r=>setTimeout(r,50));clearTimeout(tm[id]);busy[id]=1;
  try{await col.doc(id).delete();S.delete(id);delete D[id];delete F[id];for(const f of filesOf(id)){await FileBox.del(f.id).catch(()=>{});}FL=FL.filter(f=>f.p!==id);say('Product deleted.');location.hash='products'}catch{say('Not deleted. Check your internet connection, then try again.')}busy[id]=0;if(D[id])flush(id)};
-const mine=()=>{list();drawFacts();drawFiles();drawConfirm();const n=$('#note');if(!n)return;const v=val(cur);n.disabled=!ready;if(n.value!==v.note&&!D[cur]?.note)n.value=v.note;};
+const mine=()=>{list();drawFacts();drawUp();drawFiles();drawConfirm();const n=$('#note');if(!n)return;const v=val(cur);n.disabled=!ready;if(n.value!==v.note&&!D[cur]?.note)n.value=v.note;};
 const notes=()=>{const v=ordered().map(p=>({p,...val(p.id)})).filter(x=>x.note.trim()||x.details.length);
  M.innerHTML=`<h2>My notes</h2>${v.length?v.map(x=>`<section><h3><a href="#${x.p.id}">${x.p.n}</a></h3>${x.details.map(d=>`<h4>${esc(d.h)}</h4><p class="note">${esc(d.t)}</p>`).join('')}${x.note.trim()?`<p class="note">${esc(x.note)}</p>`:''}</section>`).join(''):'<p class="sum">No notes yet. Open any product, then add a detail or write in its My notes box. Everything you add is collected here.</p>'}
 <section><h3>Backup</h3><p>Your notes stay in this browser only. Download a backup regularly, and restore it on another device to move your notes there. The backup holds your notes and details, not the files you dropped in, so keep the originals.</p><div class="row"><button data-bk="1"${ready?'':' disabled'}>Download backup</button><label class="file">Restore backup<input type="file" id="rs" accept=".json,application/json"${ready?'':' disabled'}></label></div></section>`};
 const CC={life:'#d879e2',health:'#4fcaf8',personal:'#ffb93d',biz:'#54d09a'};
 const TC={life:'light-dark(#9a2ea6,#eda3f4)',health:'light-dark(#0a6e9e,#7cd7fb)',personal:'light-dark(#8d5800,#ffce78)',biz:'light-dark(#0f7049,#7fe3b8)'};
-const card=p=>`<article class="item" style="--t:${TC[p.c]};--s:${CC[p.c]}"><small>${p.t}</small><h3><a href="#${p.id}">${p.n}</a></h3><p>${p.s}</p>${val(p.id).note.trim()||val(p.id).details.length?'<p class="m">Has my notes</p>':''}</article>`;
+const card=p=>`<article class="item" style="--t:${TC[p.c]};--s:${CC[p.c]}"><small>${p.t}</small><h3><a href="#${p.id}">${p.n}</a></h3><p>${p.s}</p>${val(p.id).note.trim()||val(p.id).details.length?'<p class="m">Has my notes</p>':''}${filesOf(p.id).some(live)?'<p class="m"><b>New update to check</b></p>':''}</article>`;
 const board=()=>{const r=hit(),x=M.querySelector('.board')?.scrollLeft||0,G=Object.entries(CATS).map(([k,t])=>[k,t,CC[k],r.filter(p=>p.c===k)]);
  cur='';M.innerHTML=`<div class="bh"><p>Non-life and general insurance mean the same thing. They are split here into personal and business cover.</p><a class="btn" href="#add-product">Add a product</a></div>
 <div class="jump">${G.map(([k,t,,g])=>`<button data-j="${k}">${t} (${g.length})</button>`).join('')}</div>
@@ -195,9 +204,11 @@ M.addEventListener('click',e=>{const t=e.target.dataset||{};if(t.bk){Promise.all
  if(t.new){F[cur]={h:'',t:''};form();$('#dh').focus();return}if(t.cancel){delete F[cur];form();M.querySelector('[data-new]').focus();return}
  if(t.ed){F[cur]={...val(cur).details.find(d=>d.id===t.ed)};form();$('#dh').focus();return}
  if(t.del){if(sure(e.target)){edit(cur,{details:val(cur).details.filter(d=>d.id!==t.del)});if(F[cur]?.id===t.del){delete F[cur];form()}mine();M.querySelector('[data-new]').focus()}return}
- if(t.sg){const f=FL.find(x=>x.id===t.sg),g=f?.sg[t.i];if(!ready||!g)return;const details=[...val(cur).details,{id:uid(),h:g.h,t:g.t,src:f.name}];if(fits(cur,{details})){edit(cur,{details});mine();$('#fl [data-sg]')?.focus()}return}
- if(t.sk){const f=FL.find(x=>x.id===t.sk);if(f){f.skip.push(+t.i);saveFile(f);drawFiles()}return}
- if(t.fd){if(sure(e.target))FileBox.del(t.fd).then(()=>{FL=FL.filter(f=>f.id!==t.fd);if(urls.has(t.fd)){URL.revokeObjectURL(urls.get(t.fd));urls.delete(t.fd)}drawFiles();say('File deleted. Details you added from it are kept.')},()=>say('Not deleted. Try again.'));return}
+ if(t.sg){const f=FL.find(x=>x.id===t.sg),g=f?.sg[t.i];if(!ready||!g)return;const details=[...val(cur).details,{id:uid(),h:g.h,t:g.t,src:f.name}];if(fits(cur,{details})){edit(cur,{details});mine();$('#up [data-sg]')?.focus()}return}
+ if(t.sk){const f=FL.find(x=>x.id===t.sk);if(f){f.skip.push(+t.i);saveFile(f);mine()}return}
+ if(t.hd){const f=FL.find(x=>x.id===t.hd);if(f&&sure(e.target)){f.hide=true;saveFile(f);mine();say('Update removed. The file is still under My files.')}return}
+ if(t.kp){const f=FL.find(x=>x.id===t.kp);if(!ready||!f)return;const details=[...val(cur).details,{id:uid(),h:f.name.replace(/\.[^.]+$/,'').slice(0,120)||'Update',t:f.kp.join('\n').slice(0,5000),src:f.name}];if(fits(cur,{details})){edit(cur,{details});f.kp=[];f.kept=true;saveFile(f);mine();say('Moved to My details.')}return}
+ if(t.fd){if(sure(e.target))FileBox.del(t.fd).then(()=>{FL=FL.filter(f=>f.id!==t.fd);if(urls.has(t.fd)){URL.revokeObjectURL(urls.get(t.fd));urls.delete(t.fd)}mine();say('File deleted. Details you added from it are kept.')},()=>say('Not deleted. Try again.'));return}
  if(t.cf){if(!ready)return;const q=P.find(p=>p.id===cur).q[t.cf],d=val(cur).done;edit(cur,{done:d.includes(q)?d.filter(x=>x!==q):[...d,q]});drawConfirm();$(`[data-cf="${t.cf}"]`)?.focus();return}
  if(t.rm){if(sure(e.target))removeOwn(t.rm);return}
  if(t.j!==undefined){M.querySelector(`.col[data-k="${t.j}"]`).scrollIntoView({inline:'start',block:'nearest'});return}});
@@ -224,7 +235,7 @@ addEventListener('dragover',e=>{if(!hasFiles(e))return;e.preventDefault();e.data
 addEventListener('dragleave',e=>{if(!e.relatedTarget)mark(null)});
 addEventListener('drop',e=>{if(!hasFiles(e))return;e.preventDefault();mark(null);const id=target(e),a=[...e.dataTransfer.files];if(!id){say('Drop the file on a product card, or open a product first.');return}
  if(!a.length)return;if(id!==cur){location.hash=id;setTimeout(()=>addFiles(id,a),50)}else addFiles(id,a)});
-FileBox.all().then(a=>{FL=a.map(f=>({...f,low:f.text.toLowerCase()+' '+f.name.toLowerCase()}));filesOk=true;redraw()},()=>{});
+FileBox.all().then(a=>{FL=a.map(f=>({...f,low:f.text.toLowerCase()+' '+f.name.toLowerCase()}));filesOk=true;redraw();catchUp()},()=>{});
 route();connect();if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)Object.keys(D).forEach(flush)});}
 </script></body></html>
