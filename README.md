@@ -8,5 +8,6 @@ A personal reading guide to AXA Philippines products. Not an official AXA page.
 - `ask.js` answers questions by searching the guide, details, notes and files on the device. It is not an AI.
 - `coach.js` holds ready-written sales coaching, inspired by ideas Sanjay Tolani teaches in public. He has not reviewed or endorsed it.
 - `ai.js` is optional. It sends questions to Google's Gemini with the owner's own key, which stays in the browser.
+- `study.js` arranges the text of a file for reading, with headings, questions and tables.
 - `sync.js` is optional. It syncs through a separate private repository. Never put an access key in this repository.
 - Without sync, notes and files stay on each device. Never commit a notes backup: this repository may be public.
