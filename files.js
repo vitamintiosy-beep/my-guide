@@ -6,7 +6,7 @@ const FileBox=(()=>{
   const run=async(mode,f)=>{dbp=dbp||open();const db=await dbp;return new Promise((ok,no)=>{const t=db.transaction('files',mode),r=f(t.objectStore('files'));t.oncomplete=()=>ok(r.result);t.onerror=t.onabort=()=>no(t.error)})};
   return{all:()=>run('readonly',s=>s.getAll()),put:x=>run('readwrite',s=>s.put(x)),del:id=>run('readwrite',s=>s.delete(id))};
 })();
-const MAX_FILE=25*1024*1024,MAX_TEXT=400000;
+const MAX_FILE=40*1024*1024,MAX_TEXT=400000;
 const KINDS={pdf:'application/pdf',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',pptx:'application/vnd.openxmlformats-officedocument.presentationml.presentation',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',txt:'text/plain',md:'text/plain',csv:'text/plain',jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',heic:'image/heic'};
 const extOf=n=>(n.match(/\.([a-z0-9]+)$/i)?.[1]||'').toLowerCase();
 

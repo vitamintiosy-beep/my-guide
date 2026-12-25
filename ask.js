@@ -25,7 +25,7 @@ const INTENTS=[
 const STOP=new Set('a an the is are was be been do does did can could will would should i you he she it its this that these those my your his her their our we they me them of in on at to for from by with and or if as so what which who whom whose when where why how much many long there here have has had about any some all please tell know ask need want get give good po ba ang ng sa na ko mo siya sila ito yung may ano ilan paano kung lang din rin ay mga client clients customer product products plan plans policy insurance axa until till up hanggang anong ilang kailan saan sino bakit paano too very also just only then than let me when once ba nito niyan ito dito diyan ko akong pwede puwede kasama sakop'.split(' '));
 const SYN={kids:'child',children:'child',anak:'child',baby:'maternity',pregnan:'maternity',pregnancy:'maternity',pregnant:'maternity',buntis:'maternity',childbirth:'maternity',teeth:'dental',ngipin:'dental',glasses:'optical',eye:'optical',baha:'flood',flooding:'flood',sunog:'fire',lindol:'earthquake',nakaw:'theft',stolen:'theft',steal:'theft',carnap:'theft',abroad:'worldwide',overseas:'worldwide',international:'worldwide',ospital:'hospital',hospitalization:'hospital',confinement:'hospital',checkup:'physical',die:'death',dies:'death',dead:'death',patay:'death',namatay:'death',kanser:'cancer',illness:'illness',sakit:'illness',disease:'illness',illnesses:'illness',withdraw:'withdrawal',asawa:'spouse',wife:'spouse',husband:'spouse',disabled:'disability',visa:'schengen',luggage:'baggage',bagahe:'baggage',preexisting:'pre-existing',upgrade:'upgrade',ofw:'ofw'};
 const stem=w=>{w=SYN[w]||w;if(w.length>4)w=w.replace(/(?:ies)$/,'y').replace(/(?:ing|ed|es|s)$/,'');return SYN[w]||w};
-const toks=s=>(s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/pre[- ]existing/g,'preexisting').match(/[\p{L}\p{N}₱%][\p{L}\p{N}%.,-]*/gu)||[]).map(x=>x.replace(/[.,-]+$/,'')).filter(Boolean);
+const toks=s=>(s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/pre[- ]existing/g,'preexisting').replace(/cooling[- ]off/g,'coolingoff').match(/[\p{L}\p{N}₱%][\p{L}\p{N}%.,-]*/gu)||[]).map(x=>x.replace(/[.,-]+$/,'')).filter(Boolean);
 const words=s=>[...new Set(toks(s).filter(x=>!STOP.has(x)&&x.length>1).map(stem))];
 const plain=s=>' '+s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim()+' ';
 
@@ -49,7 +49,7 @@ const unitsOf=(p,v,files)=>{const a=[];
   for(const[k,t]of p.o||[])a.push(unit(p.id,'Objection: '+k,t,'tip'));if(p.vs)a.push(unit(p.id,'How it compares',p.vs,'tip'));
   for(const d of v.details)for(const t of d.t.split('\n').filter(x=>x.trim()))a.push(unit(p.id,d.h,t.trim(),'mine',d.src));
   for(const t of v.note.split('\n').filter(x=>x.trim()))a.push(unit(p.id,'My note',t.trim(),'mine'));
-  for(const f of files){const k=f.id+f.text.length;if(!fileCache.has(k))fileCache.set(k,passages(f.text).map(x=>unit(p.id,x.k,x.t,'file',f.name)));a.push(...fileCache.get(k))}
+  for(const f of files){if(typeof isGuide==='function'&&isGuide(f)){const k='g'+f.id+f.text.length;if(!fileCache.has(k))fileCache.set(k,guideUnits(f.text).map(x=>({...unit(p.id,x.k,x.t,'study',f.name),q:x.q})));a.push(...fileCache.get(k));continue}const k=f.id+f.text.length;if(!fileCache.has(k))fileCache.set(k,passages(f.text).map(x=>unit(p.id,x.k,x.t,'file',f.name)));a.push(...fileCache.get(k))}
   return a};
 const findProducts=(q,list)=>{let s=plain(q);const hits=[];
   const names=list.flatMap(p=>[p.name,p.id.startsWith('own-')?'':p.id.replace(/-/g,' '),...(ALIAS[p.id]||[])].filter(Boolean).map(n=>({id:p.id,n:plain(n)}))).filter(x=>x.n.length>4).sort((a,b)=>b.n.length-a.n.length);
@@ -82,7 +82,9 @@ const answerIn=(q,list,extra,scope,last)=>{
     // How long the client pays is not how long the client is covered, and the reverse.
     if(has('until')&&/\bpay|premium/i.test(u.k)||has('pay')&&/\bcoverage|renewal/i.test(u.k))return{u,s:0,hit:0,i:0};
     if(key.length&&!hit)i*=I.length&&key.length<=1&&!/^[\p{L}-]{4,}$/u.test(key[0])?1:.25;
-    return{u,s:(s+i)*({mine:1.25,file:.95,tip:.75,guide:1}[u.kind]||1),hit,i}};
+    // A heading that names the whole question is the best place to look.
+    if(u.kind==='study'&&key.length&&key.every(w=>u.kw.some(x=>x===w||w.length>4&&(x.startsWith(w)||w.startsWith(x)))))s+=(u.q?4:3)*(.4+.6*key.length/Math.max(1,u.kw.length))+(u.q&&/^\s*(?:what|ano)\b/i.test(q)&&/^what (?:is|are)\b/i.test(u.k)?8:0);
+    return{u,s:(s+i)*({mine:1.25,study:1.15,file:.85,tip:.75,guide:1}[u.kind]||1),hit,i}};
   const ok=x=>key.length?x.hit>=Math.max(1,Math.ceil(key.length*.5)):x.i>=2.6;
   const rank=us=>us.map(score).filter(ok).sort((a,b)=>b.s-a.s);
   const dedupe=(r,n)=>{const o=[];for(const x of r){if(o.length&&x.s<.5*o[0].s)break;if(o.some(y=>plain(y.u.t)===plain(x.u.t)))continue;o.push(x);if(o.length===n)break}return o.map(x=>x.u)};
